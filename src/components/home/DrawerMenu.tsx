@@ -23,6 +23,7 @@ import {
   ShoppingCart,
   ExternalLink,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 interface DrawerMenuProps {
   readonly isOpen: boolean;
@@ -32,6 +33,8 @@ interface DrawerMenuProps {
 export function DrawerMenu({ isOpen, onClose }: DrawerMenuProps) {
   const [mounted, setMounted] = useState(false);
   const { user, signOut } = useAuth();
+  const router = useRouter();
+  
 
   useEffect(() => {
     setMounted(true);
@@ -191,6 +194,7 @@ export function DrawerMenu({ isOpen, onClose }: DrawerMenuProps) {
                         </p>
                       </div>
                       <motion.button
+                      onClick={()=> router.push(`/dashboard?userId=${user?.id}`)}
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                         className="flex items-center gap-1 px-3 py-1.5 text-sm font-medium text-green-600 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/20 rounded-full transition-colors"

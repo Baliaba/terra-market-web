@@ -32,8 +32,8 @@ export default function SignInPage() {
   // Surveiller l'état d'authentification pour rediriger automatiquement
   useEffect(() => {
     if (!loading && user) {
-      console.log('🔄 Utilisateur détecté dans signin, redirection vers dashboard...');
-      router.replace('/dashboard');
+      console.log('🔄 Utilisateur détecté dans signin, redirection vers homepage...');
+      router.replace('/');
     }
   }, [user, loading, router]);
 

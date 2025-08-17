@@ -11,8 +11,8 @@ export default function AuthRedirectPage() {
   useEffect(() => {
     if (!loading) {
       if (user) {
-        console.log('Redirection utilisateur connecté vers dashboard');
-        router.replace('/dashboard');
+        console.log('Redirection utilisateur connecté vers homepage');
+        router.replace('/');
       } else {
         console.log('Redirection utilisateur non connecté vers signin');
         router.replace('/signin');
@@ -27,7 +27,7 @@ export default function AuthRedirectPage() {
         <p className="text-gray-600">Redirection en cours...</p>
         <p className="text-sm text-gray-500 mt-2">
           {loading ? 'Vérification de votre session...' : 
-           user ? 'Redirection vers votre dashboard...' : 'Redirection vers la connexion...'}
+           user ? 'Redirection vers l\'accueil...' : 'Redirection vers la connexion...'}
         </p>
       </div>
     </div>

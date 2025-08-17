@@ -64,8 +64,8 @@ export default function SignupPage() {
         return;
       }
 
-      // Redirection vers le dashboard
-      router.push('/dashboard');
+      // Redirection vers l'accueil
+      router.push('/');
     } catch (error) {
       console.error('Erreur lors de la sauvegarde du profil:', error);
       alert('Erreur lors de la sauvegarde. Veuillez réessayer.');
