@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
-import { Menu, User, ChevronDown, LogOut } from "lucide-react";
+import { Menu, User, ChevronDown, LogOut, Leaf } from "lucide-react";
 import { DrawerMenu } from "./DrawerMenu";
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -35,7 +35,9 @@ export function Navbar() {
         >
           <div className="flex items-center gap-4">
             <Link href="/" className="flex items-center gap-2 font-semibold">
-              <span className="inline-block h-8 w-8 rounded bg-green-500" aria-hidden />
+            <div className="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center">
+                  <Leaf className="w-6 h-6 text-white" />
+                </div>
               <span>TerraMarket</span>
             </Link>
           </div>
@@ -66,7 +68,7 @@ export function Navbar() {
                 {profileDropdownOpen && (
                   <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-zinc-800 rounded-lg shadow-lg border border-gray-200 dark:border-zinc-700 py-1 z-50">
                     <Link
-                      href="/dashboard"
+                      href="/profil"
                       className="flex items-center gap-3 px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-zinc-700"
                       onClick={() => setProfileDropdownOpen(false)}
                     >

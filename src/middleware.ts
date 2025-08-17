@@ -7,7 +7,7 @@ export async function middleware(request: NextRequest) {
     const { response, user } = await updateSession(request);
 
     // Routes qui nécessitent une authentification
-    const protectedRoutes = ["/dashboard"];
+    const protectedRoutes = ["/profil"];
 
     // Routes qui ne doivent être accessibles que si l'utilisateur n'est PAS connecté
     const authRoutes = ["/signin", "/signup"];

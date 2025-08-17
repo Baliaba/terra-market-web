@@ -129,9 +129,6 @@ export default function SignInPage() {
         </p>
         
         {/* Debug info - à retirer en production */}
-        <div className="text-xs text-gray-500 mt-2">
-          État: {loading ? '⏳ Chargement...' : user ? `✅ Connecté (${user.email || 'user'})` : '❌ Non connecté'}
-        </div>
         </div>
 
         {/* Formulaire */}

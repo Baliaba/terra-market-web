@@ -11,17 +11,15 @@ import {
   ShoppingBag,
   Eye,
   HelpCircle,
-  MessageCircle,
   User,
   LogIn,
-  Settings,
-  Bell,
-  Star,
+
   ChevronRight,
   Tractor,
   Truck,
   ShoppingCart,
   ExternalLink,
+  LayoutDashboard,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 
@@ -88,20 +86,13 @@ export function DrawerMenu({ isOpen, onClose }: DrawerMenuProps) {
         { id: "marketplace", label: "Marketplace", href: "/marketplace", icon: ExternalLink, external: true },
       ],
     },
-    {
-      title: "Communauté",
-      items: [
-        { id: "temoignages", label: "Témoignages", href: "#temoignages", icon: Star },
-        { id: "faq", label: "FAQ", href: "#faq", icon: MessageCircle },
-      ],
-    },
+   
   ];
 
   const authItems = userData.isLoggedIn
     ? [
-        { id: "dashboard", label: "Mon Dashboard", href: "/dashboard", icon: User },
-        { id: "notifications", label: "Notifications", href: "/notifications", icon: Bell },
-        { id: "settings", label: "Paramètres", href: "/settings", icon: Settings },
+        { id: "profile", label: "Mon Profil", href: "/profil", icon: User },
+        { id: "dashboard", label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
       ]
     : [
         { id: "login", label: "Se connecter", href: "/signin", icon: LogIn },
@@ -194,7 +185,7 @@ export function DrawerMenu({ isOpen, onClose }: DrawerMenuProps) {
                         </p>
                       </div>
                       <motion.button
-                      onClick={()=> router.push(`/dashboard?userId=${user?.id}`)}
+                      onClick={()=> router.push(`/profil?userId=${user?.id}`)}
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                         className="flex items-center gap-1 px-3 py-1.5 text-sm font-medium text-green-600 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/20 rounded-full transition-colors"
