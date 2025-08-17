@@ -1,0 +1,44 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Next.js: dev server",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev",
+      "cwd": "${workspaceFolder}/terra-market-web"
+    },
+    {
+      "name": "Next.js: debug server",
+      "type": "pwa-node",
+      "request": "launch",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "cwd": "${workspaceFolder}/terra-market-web",
+      "console": "integratedTerminal",
+      "autoAttachChildProcesses": true,
+      "serverReadyAction": {
+        "pattern": "localhost:3000",
+        "action": "debugWithChrome",
+        "uriFormat": "http://localhost:3000"
+      }
+    },
+    {
+      "name": "Next.js: dev + Chrome",
+      "type": "pwa-chrome",
+      "request": "launch",
+      "url": "http://localhost:3000",
+      "webRoot": "${workspaceFolder}/terra-market-web",
+      "preLaunchTask": "npm: dev",
+      "sourceMaps": true
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Next.js: Full Dev",
+      "configurations": ["Next.js: dev server", "Next.js: dev + Chrome"]
+    }
+  ]
+}
+
+
