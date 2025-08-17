@@ -38,7 +38,7 @@ export function Navbar() {
               S&apos;inscrire
             </Link>
             <Link
-              href="/login"
+              href="/signin"
               aria-label="Aller à la page de connexion"
               className="inline-flex items-center gap-2 rounded-full border border-black/10 dark:border-white/10 px-4 py-2 hover:bg-black/5 dark:hover:bg-white/5"
             >

@@ -64,6 +64,8 @@ export function ProfileCreation({ preselectedRole, onSuccess, onCancel, classNam
       firstName: '',
       lastName: '',
       email: '',
+      password: '',
+      confirmPassword: '',
       phone: '',
       displayName: '',
     },
@@ -148,7 +150,7 @@ export function ProfileCreation({ preselectedRole, onSuccess, onCancel, classNam
       onSuccess?.(completeData);
       
       // Afficher un message de succès ou rediriger
-      alert('Profil créé avec succès !');
+      //alert('Profil créé avec succès !');
       
     } catch (error) {
       console.error('Erreur lors de la création du profil:', error);
@@ -226,9 +228,7 @@ export function ProfileCreation({ preselectedRole, onSuccess, onCancel, classNam
       {/* Background Image */}
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20"
-        style={{
-          backgroundImage: "url('/vision-bg.jpg')",
-        }}
+        style={{ backgroundImage: "url('/vision-bg.jpg')" }}
       />
       
       {/* Overlay */}
@@ -275,9 +275,7 @@ export function ProfileCreation({ preselectedRole, onSuccess, onCancel, classNam
           <div className="w-full bg-gray-700 rounded-full h-2 mt-2 max-w-md mx-auto">
             <div
               className="bg-emerald-600 h-2 rounded-full transition-all duration-300"
-              style={{
-                width: `${(currentStep / STEPS.length) * 100}%`,
-              }}
+              style={{ width: `${(currentStep / STEPS.length) * 100}%` }}
             />
           </div>
         </div>

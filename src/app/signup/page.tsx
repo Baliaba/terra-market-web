@@ -1,12 +1,14 @@
 'use client';
 
 import { useRouter, useSearchParams } from 'next/navigation';
+import { useAuth } from '@/contexts/AuthContext';
 import { ProfileCreation } from '@/components/profile/ProfileCreation';
 import type { ProfileCreationData } from '@/lib/validations/profile-creation';
 
 export default function SignupPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { signUp } = useAuth();
   
   // Récupérer le rôle depuis l'URL
   const roleFromUrl = searchParams.get('role');
@@ -14,27 +16,70 @@ export default function SignupPage() {
     ? roleFromUrl as 'FARMER' | 'TRANSPORTER' | 'CLIENT'
     : undefined;
 
-  const handleSuccess = (data: ProfileCreationData) => {
-    console.log('Profil créé avec succès:', data);
+  const handleProfileSuccess = async (profileData: ProfileCreationData) => {
+    console.log('Profil créé avec succès:', profileData);
     
-    // Dans un vrai projet, vous pourriez :
-    // 1. Envoyer les données à votre API
-    // 2. Stocker les informations utilisateur
-    // 3. Rediriger vers le tableau de bord
-    
-    // Pour la démo, on redirige vers la page d'accueil
-    router.push('/?profile-created=true');
+    try {
+      // Créer le compte utilisateur avec l'email et le mot de passe du profil
+      const { error, data } = await signUp(
+        profileData.personalInfo.email, 
+        profileData.personalInfo.password || '', // Nous devons ajouter le champ password
+        {
+          first_name: profileData.personalInfo.firstName,
+          last_name: profileData.personalInfo.lastName,
+          user_type: profileData.profileType.userType,
+          account_type: profileData.profileType.accountType
+        }
+      );
+
+        if (error) {
+          console.error('Erreur lors de la création du compte:', error);
+          alert(`Erreur lors de la création du compte: ${error.message}`);
+          return;
+        }
+      
+      if ( !data?.session ) {
+        console.log('Session non établie après signup, redirection vers connexion...');
+            // Sauvegarder le profil complet via l'API
+      const response = await fetch('/api/profiles', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          ...profileData,
+          user: {
+            user_id: data?.user?.id,
+            email: profileData.personalInfo.email
+          }
+        }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Erreur lors de la sauvegarde du profil');
+      }
+      alert('Compte créé ! Veuillez confirmer votre email.');
+        router.push(`/signin?email=${encodeURIComponent(profileData.personalInfo.email)}`);
+        return;
+      }
+
+      // Redirection vers le dashboard
+      router.push('/dashboard');
+    } catch (error) {
+      console.error('Erreur lors de la sauvegarde du profil:', error);
+      alert('Erreur lors de la sauvegarde. Veuillez réessayer.');
+    }
   };
 
   const handleCancel = () => {
-    // Rediriger vers la page d'accueil ou de connexion
     router.push('/');
   };
 
   return (
     <ProfileCreation
       preselectedRole={preselectedRole}
-      onSuccess={handleSuccess}
+      onSuccess={handleProfileSuccess}
       onCancel={handleCancel}
     />
   );

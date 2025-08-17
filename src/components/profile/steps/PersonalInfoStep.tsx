@@ -2,7 +2,7 @@
 
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { User, Mail, Phone, Building } from 'lucide-react';
+import { User, Mail, Phone, Building, Lock } from 'lucide-react';
 import { personalInfoSchema, organizationSchema, type PersonalInfo, type Organization, type ProfileType } from '@/lib/validations/profile-creation';
 import { cn } from '@/lib/utils';
 
@@ -167,6 +167,58 @@ export function PersonalInfoStep({
                   {personalForm.formState.errors.displayName.message}
                 </p>
               )}
+            </div>
+
+            {/* Mot de passe */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label className="block text-sm font-medium text-gray-200 mb-2">
+                  Mot de passe *
+                </label>
+                <div className="relative">
+                  <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 w-5 h-5" />
+                  <input
+                    type="password"
+                    {...personalForm.register('password')}
+                    className={cn(
+                      "w-full pl-10 pr-4 py-3 border rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors bg-gray-700 text-white placeholder-gray-400",
+                      personalForm.formState.errors.password ? "border-red-400" : "border-gray-600"
+                    )}
+                    placeholder="••••••••"
+                  />
+                </div>
+                {personalForm.formState.errors.password && (
+                  <p className="text-red-400 text-sm mt-1">
+                    {personalForm.formState.errors.password.message}
+                  </p>
+                )}
+                <p className="text-xs text-gray-400 mt-1">
+                  Minimum 6 caractères avec majuscule, minuscule et chiffre
+                </p>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-200 mb-2">
+                  Confirmer le mot de passe *
+                </label>
+                <div className="relative">
+                  <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 w-5 h-5" />
+                  <input
+                    type="password"
+                    {...personalForm.register('confirmPassword')}
+                    className={cn(
+                      "w-full pl-10 pr-4 py-3 border rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors bg-gray-700 text-white placeholder-gray-400",
+                      personalForm.formState.errors.confirmPassword ? "border-red-400" : "border-gray-600"
+                    )}
+                    placeholder="••••••••"
+                  />
+                </div>
+                {personalForm.formState.errors.confirmPassword && (
+                  <p className="text-red-400 text-sm mt-1">
+                    {personalForm.formState.errors.confirmPassword.message}
+                  </p>
+                )}
+              </div>
             </div>
 
             {/* Contact */}
