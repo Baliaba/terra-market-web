@@ -5,6 +5,65 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useForm, type Resolver } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { ChevronDown } from "lucide-react";
+
+// Liste des produits disponibles
+const PRODUCT_OPTIONS = [
+  // Légumes
+  { value: "tomates", label: "Tomates", category: "Légumes" },
+  { value: "oignons", label: "Oignons", category: "Légumes" },
+  { value: "carottes", label: "Carottes", category: "Légumes" },
+  { value: "choux", label: "Choux", category: "Légumes" },
+  { value: "aubergines", label: "Aubergines", category: "Légumes" },
+  { value: "concombres", label: "Concombres", category: "Légumes" },
+  { value: "poivrons", label: "Poivrons", category: "Légumes" },
+  { value: "courgettes", label: "Courgettes", category: "Légumes" },
+  { value: "epinards", label: "Épinards", category: "Légumes" },
+  { value: "laitue", label: "Laitue", category: "Légumes" },
+  
+  // Fruits
+  { value: "bananes", label: "Bananes", category: "Fruits" },
+  { value: "plantain", label: "Bananes Plantain", category: "Fruits" },
+  { value: "mangues", label: "Mangues", category: "Fruits" },
+  { value: "papayes", label: "Papayes", category: "Fruits" },
+  { value: "ananas", label: "Ananas", category: "Fruits" },
+  { value: "oranges", label: "Oranges", category: "Fruits" },
+  { value: "citrons", label: "Citrons", category: "Fruits" },
+  { value: "avocats", label: "Avocats", category: "Fruits" },
+  { value: "goyaves", label: "Goyaves", category: "Fruits" },
+  { value: "noix-coco", label: "Noix de coco", category: "Fruits" },
+  
+  // Céréales
+  { value: "riz", label: "Riz", category: "Céréales" },
+  { value: "mais", label: "Maïs", category: "Céréales" },
+  { value: "mil", label: "Mil", category: "Céréales" },
+  { value: "sorgho", label: "Sorgho", category: "Céréales" },
+  { value: "ble", label: "Blé", category: "Céréales" },
+  { value: "orge", label: "Orge", category: "Céréales" },
+  
+  // Tubercules
+  { value: "ignames", label: "Ignames", category: "Tubercules" },
+  { value: "manioc", label: "Manioc", category: "Tubercules" },
+  { value: "patates-douces", label: "Patates douces", category: "Tubercules" },
+  { value: "pommes-terre", label: "Pommes de terre", category: "Tubercules" },
+  { value: "taro", label: "Taro", category: "Tubercules" },
+  
+  // Légumineuses
+  { value: "haricots", label: "Haricots", category: "Légumineuses" },
+  { value: "pois", label: "Pois", category: "Légumineuses" },
+  { value: "lentilles", label: "Lentilles", category: "Légumineuses" },
+  { value: "arachides", label: "Arachides", category: "Légumineuses" },
+  { value: "soja", label: "Soja", category: "Légumineuses" },
+  
+  // Épices & Condiments
+  { value: "gingembre", label: "Gingembre", category: "Épices" },
+  { value: "ail", label: "Ail", category: "Épices" },
+  { value: "piment", label: "Piment", category: "Épices" },
+  { value: "curcuma", label: "Curcuma", category: "Épices" },
+  { value: "cannelle", label: "Cannelle", category: "Épices" },
+  { value: "cardamome", label: "Cardamome", category: "Épices" },
+  { value: "poivre", label: "Poivre", category: "Épices" },
+];
 
 const schema = z.object({
   product: z.string().min(2, "Produit requis"),
@@ -18,10 +77,12 @@ export function PriceCalculatorWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [estimate, setEstimate] = useState<number | null>(null);
   const [step, setStep] = useState<'welcome' | 'form' | 'result'>('welcome');
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState(PRODUCT_OPTIONS[0]);
   
   const form = useForm<FormValues>({
     resolver: zodResolver(schema) as unknown as Resolver<FormValues>,
-    defaultValues: { product: "Tomates", quantity: 10, distanceKm: 15 },
+    defaultValues: { product: "tomates", quantity: 10, distanceKm: 15 },
   });
 
   const commissionRate = 0.03; // 3%
@@ -68,20 +129,20 @@ export function PriceCalculatorWidget() {
             >
               <div className="bg-white dark:bg-zinc-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-zinc-700 overflow-hidden">
                 {/* Header du chatbot */}
-                <div className="bg-gradient-to-r from-green-600 to-green-500 p-4 text-white">
+                <div className="bg-gradient-to-r from-slate-800 via-gray-900 to-black p-4 text-white">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
+                      <div className="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center backdrop-blur-sm border border-white/20">
                         <span className="text-lg">🧮</span>
                       </div>
                       <div>
                         <h3 className="font-semibold text-sm">Assistant Prix</h3>
-                        <p className="text-xs text-green-100">Calculez vos frais de livraison</p>
+                        <p className="text-xs text-gray-300">Calculez vos frais de livraison</p>
                       </div>
                     </div>
                     <button
                       onClick={closeWidget}
-                      className="w-6 h-6 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors"
+                      className="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors backdrop-blur-sm border border-white/20"
                       aria-label="Fermer le calculateur"
                     >
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -102,19 +163,19 @@ export function PriceCalculatorWidget() {
                         exit={{ opacity: 0, x: -20 }}
                         className="space-y-4"
                       >
-                        <div className="bg-green-50 dark:bg-green-900/20 p-3 rounded-lg">
+                        <div className="bg-gray-50 dark:bg-gray-800/50 p-3 rounded-lg border border-gray-200 dark:border-gray-700">
                           <p className="text-sm text-gray-700 dark:text-gray-300">
                             👋 Bonjour ! Je suis ici pour vous aider à estimer le coût de livraison de vos produits.
                           </p>
                         </div>
-                        <div className="bg-green-50 dark:bg-green-900/20 p-3 rounded-lg">
+                        <div className="bg-gray-50 dark:bg-gray-800/50 p-3 rounded-lg border border-gray-200 dark:border-gray-700">
                           <p className="text-sm text-gray-700 dark:text-gray-300">
                             Quelques informations suffisent pour obtenir une estimation précise !
                           </p>
                         </div>
                         <button
                           onClick={() => setStep('form')}
-                          className="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg transition-colors text-sm"
+                          className="w-full bg-gradient-to-r from-slate-700 to-gray-800 hover:from-slate-600 hover:to-gray-700 text-white font-medium py-2 px-4 rounded-lg transition-colors text-sm"
                         >
                           Commencer le calcul
                         </button>
@@ -129,7 +190,7 @@ export function PriceCalculatorWidget() {
                         exit={{ opacity: 0, x: -20 }}
                         className="space-y-4"
                       >
-                        <div className="bg-green-50 dark:bg-green-900/20 p-3 rounded-lg">
+                        <div className="bg-gray-50 dark:bg-gray-800/50 p-3 rounded-lg border border-gray-200 dark:border-gray-700">
                           <p className="text-sm text-gray-700 dark:text-gray-300">
                             Parfait ! Remplissez ces informations :
                           </p>
@@ -140,12 +201,50 @@ export function PriceCalculatorWidget() {
                             <label htmlFor="widget-product" className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">
                               Produit
                             </label>
-                            <input
-                              id="widget-product"
-                              {...form.register("product")}
-                              className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-zinc-600 rounded-lg bg-white dark:bg-zinc-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-green-500 focus:border-transparent"
-                              placeholder="Ex: Tomates"
-                            />
+                            <div className="relative">
+                              <button
+                                type="button"
+                                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                                className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-zinc-600 rounded-lg bg-white dark:bg-zinc-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-slate-500 focus:border-transparent text-left flex items-center justify-between"
+                              >
+                                <span className="flex items-center gap-2">
+                                  <span>{selectedProduct.label}</span>
+                                  <span className="text-xs text-gray-500 bg-gray-100 dark:bg-gray-700 px-1.5 py-0.5 rounded">
+                                    {selectedProduct.category}
+                                  </span>
+                                </span>
+                                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
+                              </button>
+                              
+                              <AnimatePresence>
+                                {isDropdownOpen && (
+                                  <motion.div
+                                    initial={{ opacity: 0, y: -10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: -10 }}
+                                    className="absolute z-50 w-full mt-1 bg-white dark:bg-zinc-800 border border-gray-300 dark:border-zinc-600 rounded-lg shadow-lg max-h-48 overflow-y-auto"
+                                  >
+                                    {PRODUCT_OPTIONS.map((product) => (
+                                      <button
+                                        key={product.value}
+                                        type="button"
+                                        onClick={() => {
+                                          setSelectedProduct(product);
+                                          form.setValue('product', product.value);
+                                          setIsDropdownOpen(false);
+                                        }}
+                                        className="w-full px-3 py-2 text-sm text-left hover:bg-gray-100 dark:hover:bg-zinc-700 flex items-center justify-between"
+                                      >
+                                        <span>{product.label}</span>
+                                        <span className="text-xs text-gray-500 bg-gray-100 dark:bg-gray-700 px-1.5 py-0.5 rounded">
+                                          {product.category}
+                                        </span>
+                                      </button>
+                                    ))}
+                                  </motion.div>
+                                )}
+                              </AnimatePresence>
+                            </div>
                             {form.formState.errors.product && (
                               <p className="text-xs text-red-600 dark:text-red-400 mt-1">
                                 {form.formState.errors.product.message}
@@ -161,7 +260,7 @@ export function PriceCalculatorWidget() {
                               id="widget-quantity"
                               type="number"
                               {...form.register("quantity", { valueAsNumber: true })}
-                              className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-zinc-600 rounded-lg bg-white dark:bg-zinc-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                              className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-zinc-600 rounded-lg bg-white dark:bg-zinc-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-slate-500 focus:border-transparent"
                             />
                             {form.formState.errors.quantity && (
                               <p className="text-xs text-red-600 dark:text-red-400 mt-1">
@@ -178,7 +277,7 @@ export function PriceCalculatorWidget() {
                               id="widget-distance"
                               type="number"
                               {...form.register("distanceKm", { valueAsNumber: true })}
-                              className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-zinc-600 rounded-lg bg-white dark:bg-zinc-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                              className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-zinc-600 rounded-lg bg-white dark:bg-zinc-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-slate-500 focus:border-transparent"
                             />
                             {form.formState.errors.distanceKm && (
                               <p className="text-xs text-red-600 dark:text-red-400 mt-1">
@@ -197,7 +296,7 @@ export function PriceCalculatorWidget() {
                             </button>
                             <button
                               type="submit"
-                              className="flex-1 bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg transition-colors text-sm"
+                              className="flex-1 bg-gradient-to-r from-slate-700 to-gray-800 hover:from-slate-600 hover:to-gray-700 text-white font-medium py-2 px-4 rounded-lg transition-colors text-sm"
                             >
                               Calculer
                             </button>
@@ -214,14 +313,14 @@ export function PriceCalculatorWidget() {
                         exit={{ opacity: 0, x: -20 }}
                         className="space-y-4"
                       >
-                        <div className="bg-green-50 dark:bg-green-900/20 p-3 rounded-lg">
+                        <div className="bg-gray-50 dark:bg-gray-800/50 p-3 rounded-lg border border-gray-200 dark:border-gray-700">
                           <p className="text-sm text-gray-700 dark:text-gray-300">
                             🎉 Voici votre estimation de livraison :
                           </p>
                         </div>
                         
-                        <div className="bg-gradient-to-r from-green-600 to-green-500 p-4 rounded-lg text-white text-center">
-                          <p className="text-xs opacity-90 mb-1">Coût estimé</p>
+                        <div className="bg-gradient-to-r from-slate-700 via-gray-800 to-black p-4 rounded-lg text-white text-center border border-gray-600">
+                          <p className="text-xs text-gray-300 mb-1">Coût estimé</p>
                           <p className="text-2xl font-bold">
                             {estimate?.toLocaleString()} XOF
                           </p>
@@ -242,7 +341,7 @@ export function PriceCalculatorWidget() {
                           </button>
                           <button
                             onClick={closeWidget}
-                            className="flex-1 bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg transition-colors text-sm"
+                            className="flex-1 bg-gradient-to-r from-slate-700 to-gray-800 hover:from-slate-600 hover:to-gray-700 text-white font-medium py-2 px-4 rounded-lg transition-colors text-sm"
                           >
                             Fermer
                           </button>
@@ -261,7 +360,7 @@ export function PriceCalculatorWidget() {
           onClick={openWidget}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className={`w-14 h-14 bg-gradient-to-r from-green-600 to-green-500 hover:from-green-500 hover:to-green-400 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center ${
+          className={`w-14 h-14 bg-gradient-to-r from-slate-700 via-gray-800 to-black hover:from-slate-600 hover:via-gray-700 hover:to-gray-900 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center border border-gray-600 ${
             isOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'
           }`}
           aria-label="Ouvrir le calculateur de prix"

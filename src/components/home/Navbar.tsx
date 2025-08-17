@@ -38,7 +38,7 @@ export function Navbar() {
             <div className="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center">
                   <Leaf className="w-6 h-6 text-white" />
                 </div>
-              <span>TerraMarket</span>
+              <span className="bg-gradient-to-r from-green-400 via-yellow-400 to-emerald-500 bg-clip-text text-transparent">TerraMarket</span>
             </Link>
           </div>
 
@@ -47,7 +47,7 @@ export function Navbar() {
             <Link href="#services" className="hover:text-black dark:hover:text-white">Services</Link>
             <Link href="#vision" className="hover:text-black dark:hover:text-white">Vision</Link>
             <Link href="#fonctionnement" className="hover:text-black dark:hover:text-white">Comment ça marche ?</Link>
-            <Link href="/marketplace" target="_blank" className="hover:text-black dark:hover:text-white">Marketplace ↗</Link>
+            <Link href="/marketplace" className="hover:text-black dark:hover:text-white">Marketplace</Link>
           </div>
 
           <div className="hidden md:flex items-center gap-3">

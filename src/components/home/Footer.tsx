@@ -33,7 +33,7 @@ export function Footer() {
                 <div className="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center">
                   <Leaf className="w-6 h-6 text-white" />
                 </div>
-                <h2 id="footer-title" className="text-2xl font-bold text-white">
+                <h2 id="footer-title" className="text-2xl font-bold bg-gradient-to-r from-green-400 via-yellow-400 to-emerald-500 bg-clip-text text-transparent">
                   TerraMarket
                 </h2>
               </div>
@@ -111,7 +111,7 @@ export function Footer() {
                   href="/marketplace" 
                   className="text-gray-300 hover:text-green-400 transition-colors duration-200 text-sm hover:translate-x-1 inline-block transform"
                 >
-                  Marketplace →
+                  Marketplace
                 </Link>
               </li>
             </ul>
