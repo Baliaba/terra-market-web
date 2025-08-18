@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { RegisterSW } from "@/components/pwa/RegisterSW";
+import { InstallPrompt } from "@/components/pwa/InstallPrompt";
 import { AuthProvider } from "@/contexts/AuthContext";
 
 const geistSans = Geist({
@@ -42,6 +43,7 @@ export default function RootLayout({
         <AuthProvider>
           <RegisterSW />
           {children}
+          <InstallPrompt />
         </AuthProvider>
       </body>
     </html>
