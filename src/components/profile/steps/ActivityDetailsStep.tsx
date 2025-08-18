@@ -1,6 +1,6 @@
 'use client';
 
-import { useForm } from 'react-hook-form';
+import { Resolver, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { MapPin, Building, Truck, Sprout, Users, ChevronDown } from 'lucide-react';
 import {
@@ -57,7 +57,7 @@ export function ActivityDetailsStep({
   className
 }: ActivityDetailsStepProps) {
   const addressForm = useForm<Address>({
-    resolver: zodResolver(addressSchema),
+    resolver: zodResolver(addressSchema) as Resolver<Address, unknown, Address>,
     defaultValues: address,
   });
 
@@ -65,19 +65,16 @@ export function ActivityDetailsStep({
     resolver: zodResolver(organizationSchema),
     defaultValues: organization,
   });
-
   const farmerForm = useForm<FarmerDetails>({
-    resolver: zodResolver(farmerDetailsSchema),
+    resolver: zodResolver(farmerDetailsSchema) as Resolver<FarmerDetails, unknown, FarmerDetails>,
     defaultValues: farmerDetails,
   });
-
   const transporterForm = useForm<TransporterDetails>({
-    resolver: zodResolver(transporterDetailsSchema),
+    resolver: zodResolver(transporterDetailsSchema) as Resolver<TransporterDetails, unknown, TransporterDetails>,
     defaultValues: transporterDetails,
   });
-
   const clientForm = useForm<ClientDetails>({
-    resolver: zodResolver(clientDetailsSchema),
+    resolver: zodResolver(clientDetailsSchema) as Resolver<ClientDetails, unknown, ClientDetails>,
     defaultValues: clientDetails,
   });
 

@@ -111,8 +111,8 @@ export function FiltersBar({ filters, onFiltersChange, onClear }: FiltersBarProp
           </button>
 
           <DropdownPortal
-            isOpen={activeDropdown === 'categories'}
-            buttonRef={categoriesRef}
+            isOpen={activeDropdown === 'categories'} 
+            buttonRef={categoriesRef as React.RefObject<HTMLButtonElement>}
             className="min-w-[250px]"
             onClose={() => setActiveDropdown(null)}
           >
@@ -169,8 +169,8 @@ export function FiltersBar({ filters, onFiltersChange, onClear }: FiltersBarProp
           </button>
 
           <DropdownPortal
-            isOpen={activeDropdown === 'price'}
-            buttonRef={priceRef}
+            isOpen={activeDropdown === 'price'} 
+            buttonRef={priceRef as React.RefObject<HTMLButtonElement>}
             className="min-w-[300px]"
             onClose={() => setActiveDropdown(null)}
           >
@@ -246,8 +246,8 @@ export function FiltersBar({ filters, onFiltersChange, onClear }: FiltersBarProp
           </button>
 
           <DropdownPortal
-            isOpen={activeDropdown === 'location'}
-            buttonRef={locationRef}
+            isOpen={activeDropdown === 'location'} 
+            buttonRef={locationRef as React.RefObject<HTMLButtonElement>}
             className="min-w-[220px]"
             onClose={() => setActiveDropdown(null)}
           >
@@ -324,7 +324,7 @@ export function FiltersBar({ filters, onFiltersChange, onClear }: FiltersBarProp
 
           <DropdownPortal
             isOpen={activeDropdown === 'availability'}
-            buttonRef={availabilityRef}
+            buttonRef={availabilityRef as React.RefObject<HTMLButtonElement>}
             className="min-w-[200px]"
             onClose={() => setActiveDropdown(null)}
           >

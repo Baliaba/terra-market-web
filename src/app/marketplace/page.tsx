@@ -113,11 +113,11 @@ export default function MarketplacePage() {
         aValue = a.pricePerKg * (1 + a.commission / 100);
         bValue = b.pricePerKg * (1 + b.commission / 100);
       } else {
-        aValue = a[field];
-        bValue = b[field];
+        aValue = a[field] as string | number;
+        bValue = b[field] as string | number;
       }
 
-      if (typeof aValue === 'string') {
+      if (typeof aValue === 'string' && typeof bValue === 'string') {
         aValue = aValue.toLowerCase();
         bValue = bValue.toLowerCase();
       }

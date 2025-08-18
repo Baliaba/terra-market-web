@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 'use client';
 
 import { useAuth } from '@/contexts/AuthContext';
@@ -165,26 +166,14 @@ export default function DashboardPage() {
     setIsEditing(false);
   };
 
-  const updateField = (field: string, value: any) => {
+  const updateField = (field: string, value: unknown) => {
     setEditedProfile(prev => ({
       ...prev,
       [field]: value
     }));
   };
 
-  const updateSpecializedField = (specializedType: string, field: string, value: any) => {
-    const currentDetails = getSpecializedDetails() || {};
-    const updatedDetails = {
-      ...currentDetails,
-      [field]: value
-    };
-    
-    setEditedProfile(prev => ({
-      ...prev,
-      [specializedType]: JSON.stringify(updatedDetails)
-    }));
-  };
-
+ 
   const saveProfile = async () => {
     setIsSaving(true);
     try {
