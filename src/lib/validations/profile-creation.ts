@@ -82,8 +82,8 @@ export const organizationSchema = z.object({
 // Schema pour les détails spécifiques aux agriculteurs
 export const farmerDetailsSchema = z.object({
   bio: z.string().max(500, 'Description trop longue (max 500 caractères)').optional(),
-  farmName: z.string().min(2, 'Nom de la ferme requis'),
-  farmSizeHectares: z.number().min(0.1, 'Taille de ferme invalide').optional(),
+  farmName: z.string().min(2, 'Nom de l\'exploitation requis'),
+  farmSizeHectares: z.number().min(0.1, 'Taille de l\'exploitation invalide').optional(),
   mainProducts: z.array(z.string()).min(1, 'Sélectionnez au moins un produit'),
   certifications: z.array(z.string()).optional(),
   preferredLanguages: z.array(z.enum(['fr', 'en'])).default(['fr']),

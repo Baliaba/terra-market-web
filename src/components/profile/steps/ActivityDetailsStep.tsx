@@ -127,7 +127,7 @@ export function ActivityDetailsStep({
 
       <div>
         <label className="block text-sm font-medium text-gray-200 mb-2">
-          Nom de votre ferme *
+          Nom de votre exploitation *
         </label>
         <input
           type="text"
@@ -136,7 +136,7 @@ export function ActivityDetailsStep({
             "w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors",
             farmerForm.formState.errors.farmName ? "border-red-400" : "border-gray-300"
           )}
-          placeholder="Ferme des Collines Vertes"
+          placeholder="Exploitation des Collines Vertes"
         />
         {farmerForm.formState.errors.farmName && (
           <p className="text-red-500 text-sm mt-1">
@@ -147,7 +147,7 @@ export function ActivityDetailsStep({
 
       <div>
         <label className="block text-sm font-medium text-gray-200 mb-2">
-          Taille de la ferme (hectares)
+          Taille de l&apos;exploitation (hectares)
         </label>
         <input
           type="number"
