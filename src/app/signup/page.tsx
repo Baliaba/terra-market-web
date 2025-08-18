@@ -1,11 +1,12 @@
 'use client';
 
+import { Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { ProfileCreation } from '@/components/profile/ProfileCreation';
 import type { ProfileCreationData } from '@/lib/validations/profile-creation';
 
-export default function SignupPage() {
+function SignupContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { signUp } = useAuth();
@@ -82,5 +83,13 @@ export default function SignupPage() {
       onSuccess={handleProfileSuccess}
       onCancel={handleCancel}
     />
+  );
+}
+
+export default function SignupPage() {
+  return (
+    <Suspense fallback={<div>Chargement...</div>}>
+      <SignupContent />
+    </Suspense>
   );
 }

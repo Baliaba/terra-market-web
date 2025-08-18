@@ -1,6 +1,6 @@
 'use client';
 
-import { useForm } from 'react-hook-form';
+import { Resolver, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Check, User, MapPin, Building, Mail, Phone, Sprout, Truck, Users, Edit } from 'lucide-react';
 import { summarySchema, type Summary, type ProfileCreationData } from '@/lib/validations/profile-creation';
@@ -26,11 +26,11 @@ export function SummaryStep({
   className
 }: SummaryStepProps) {
   const form = useForm<Summary>({
-    resolver: zodResolver(summarySchema),
-    defaultValues: data.summary || {
-      termsAccepted: false,
-      privacyAccepted: false,
-      marketingConsent: false,
+    resolver: zodResolver(summarySchema) as Resolver<Summary, unknown, Summary>,
+    defaultValues: {
+      termsAccepted: data.summary?.termsAccepted ?? false,
+      privacyAccepted: data.summary?.privacyAccepted ?? false,
+      marketingConsent: data.summary?.marketingConsent ?? false,
     },
   });
 
@@ -162,7 +162,7 @@ export function SummaryStep({
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
             <div>
-              <p className="text-gray-400">Type d'utilisateur</p>
+              <p className="text-gray-400">Type d&apos;utilisateur</p>
               <p className="font-medium">{getUserTypeLabel(data.profileType.userType)}</p>
             </div>
             <div>
@@ -174,7 +174,7 @@ export function SummaryStep({
               <p className="font-medium">{data.personalInfo.firstName} {data.personalInfo.lastName}</p>
             </div>
             <div>
-              <p className="text-gray-400">Nom d'affichage</p>
+              <p className="text-gray-400">Nom d&apos;affichage</p>
               <p className="font-medium">{data.personalInfo.displayName}</p>
             </div>
             <div className="flex items-center">
@@ -234,7 +234,7 @@ export function SummaryStep({
             <div className="space-y-2 text-sm">
               <p><span className="text-gray-400">Nom légal :</span> <span className="font-medium">{data.organization.legalName}</span></p>
               {data.organization.registrationNumber && (
-                <p><span className="text-gray-400">N° d'enregistrement :</span> <span className="font-medium">{data.organization.registrationNumber}</span></p>
+                <p><span className="text-gray-400">N° d&apos;enregistrement :</span> <span className="font-medium">{data.organization.registrationNumber}</span></p>
               )}
               {data.organization.taxId && (
                 <p><span className="text-gray-400">N° fiscal :</span> <span className="font-medium">{data.organization.taxId}</span></p>
@@ -281,9 +281,9 @@ export function SummaryStep({
                 )}
               />
               <span className="text-sm text-gray-200">
-                J'accepte les{' '}
+                J&apos;accepte les{' '}
                 <button type="button" className="text-emerald-600 hover:text-emerald-700 underline">
-                  conditions d'utilisation
+                  conditions d&apos;utilisation
                 </button>{' '}
                 de TerraMarket *
               </span>
@@ -304,7 +304,7 @@ export function SummaryStep({
                 )}
               />
               <span className="text-sm text-gray-200">
-                J'accepte la{' '}
+                J&apos;accepte la{' '}
                 <button type="button" className="text-emerald-600 hover:text-emerald-700 underline">
                   politique de confidentialité
                 </button>{' '}
@@ -324,7 +324,7 @@ export function SummaryStep({
                 className="mt-1 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500"
               />
               <span className="text-sm text-gray-200">
-                J'accepte de recevoir des communications marketing de TerraMarket (optionnel)
+                J&apos;accepte de recevoir des communications marketing de TerraMarket (optionnel)
               </span>
             </label>
           </div>

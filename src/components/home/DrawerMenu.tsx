@@ -322,7 +322,7 @@ export function DrawerMenu({ isOpen, onClose }: DrawerMenuProps) {
                     className="py-4 border-t border-gray-200 dark:border-zinc-700"
                   >
                     <h4 className="px-6 mb-3 text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
-                      S'inscrire en tant que
+                      S&apos;inscrire en tant que
                     </h4>
                     <div className="space-y-1">
                       {signupItems.map((item, itemIndex) => (

@@ -19,7 +19,7 @@ export default function AuthStatusPage() {
   return (
     <div className="min-h-screen bg-gray-100 p-8">
       <div className="max-w-4xl mx-auto">
-        <h1 className="text-3xl font-bold mb-8">État d'Authentification</h1>
+        <h1 className="text-3xl font-bold mb-8">État d&apos;Authentification</h1>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* État actuel */}
@@ -73,7 +73,7 @@ export default function AuthStatusPage() {
                 href="/signup" 
                 className="block w-full bg-green-500 text-white text-center py-2 px-4 rounded hover:bg-green-600"
               >
-                📝 Page d'Inscription
+                📝 Page d&apos;Inscription
               </a>
               
               <a 
@@ -102,7 +102,7 @@ export default function AuthStatusPage() {
 
         {/* Logs */}
         <div className="mt-6 bg-white p-6 rounded-lg shadow">
-          <h2 className="text-xl font-semibold mb-4">Logs de Changements d'État</h2>
+          <h2 className="text-xl font-semibold mb-4">Logs de Changements d&apos;État</h2>
           
           <div className="bg-black text-green-400 p-4 rounded font-mono text-sm h-64 overflow-y-auto">
             {logs.length === 0 ? (

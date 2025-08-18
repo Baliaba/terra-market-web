@@ -41,6 +41,7 @@ export function ProfileTypeStep({ data, onUpdate, onNext, className }: ProfileTy
   useEffect(() => {
     if (userType && accountType) {
       const availableTypes = getAvailableAccountTypes(userType);
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       if (!availableTypes.includes(accountType as any)) {
         form.setValue('accountType', availableTypes[0]);
       }

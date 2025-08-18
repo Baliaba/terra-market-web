@@ -102,8 +102,7 @@ export function Stepper({ steps, currentStep, className }: StepperProps) {
                       className={cn(
                         "flex items-center justify-center w-8 h-8 rounded-full border-2 transition-all duration-200",
                         {
-                          "bg-emerald-600 border-emerald-600 text-white": isCompleted,
-                          "bg-emerald-600 border-emerald-600 text-white": isCurrent,
+                          "bg-emerald-600 border-emerald-600 text-white": isCompleted || isCurrent,
                           "bg-gray-700 border-gray-600 text-gray-400": !isCompleted && !isCurrent
                         }
                       )}
