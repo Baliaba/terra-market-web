@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
+import { useAuth } from "@/contexts/AuthContext";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   X,
@@ -10,18 +11,17 @@ import {
   ShoppingBag,
   Eye,
   HelpCircle,
-  MessageCircle,
   User,
   LogIn,
-  Settings,
-  Bell,
-  Star,
+
   ChevronRight,
   Tractor,
   Truck,
   ShoppingCart,
   ExternalLink,
+  LayoutDashboard,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 interface DrawerMenuProps {
   readonly isOpen: boolean;
@@ -30,6 +30,9 @@ interface DrawerMenuProps {
 
 export function DrawerMenu({ isOpen, onClose }: DrawerMenuProps) {
   const [mounted, setMounted] = useState(false);
+  const { user, signOut } = useAuth();
+  const router = useRouter();
+  
 
   useEffect(() => {
     setMounted(true);
@@ -64,12 +67,12 @@ export function DrawerMenu({ isOpen, onClose }: DrawerMenuProps) {
     }
   }, [isOpen]);
 
-  // Mock user - changer isLoggedIn à true pour voir l'état connecté
-  const user = {
-    name: "Jean Dupont",
-    email: "jean.dupont@example.com",
-    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face&auto=format",
-    isLoggedIn: false,
+  // Données utilisateur depuis le contexte d'authentification
+  const userData = {
+    name: user?.user_metadata?.first_name || user?.email?.split('@')[0] || "Utilisateur",
+    email: user?.email || "",
+    avatar: user?.user_metadata?.avatar_url || "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face&auto=format",
+    isLoggedIn: !!user,
   };
 
   const menuSections = [
@@ -83,29 +86,22 @@ export function DrawerMenu({ isOpen, onClose }: DrawerMenuProps) {
         { id: "marketplace", label: "Marketplace", href: "/marketplace", icon: ExternalLink, external: true },
       ],
     },
-    {
-      title: "Communauté",
-      items: [
-        { id: "temoignages", label: "Témoignages", href: "#temoignages", icon: Star },
-        { id: "faq", label: "FAQ", href: "#faq", icon: MessageCircle },
-      ],
-    },
+   
   ];
 
-  const authItems = user.isLoggedIn
+  const authItems = userData.isLoggedIn
     ? [
-        { id: "profile", label: "Mon Profil", href: "/profile", icon: User },
-        { id: "notifications", label: "Notifications", href: "/notifications", icon: Bell },
-        { id: "settings", label: "Paramètres", href: "/settings", icon: Settings },
+        { id: "profile", label: "Mon Profil", href: "/profil", icon: User },
+        { id: "dashboard", label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
       ]
     : [
-        { id: "login", label: "Connexion", href: "/login", icon: LogIn },
+        { id: "login", label: "Se connecter", href: "/signin", icon: LogIn },
       ];
 
   const signupItems = [
-    { id: "signup-farmer", label: "Agriculteur", href: "/signup/farmer", icon: Tractor },
-    { id: "signup-transporter", label: "Transporteur", href: "/signup/transporter", icon: Truck },
-    { id: "signup-client", label: "Client", href: "/signup/client", icon: ShoppingCart },
+    { id: "signup-farmer", label: "Agriculteur", href: "/signup?role=FARMER", icon: Tractor },
+    { id: "signup-transporter", label: "Transporteur", href: "/signup?role=TRANSPORTER", icon: Truck },
+    { id: "signup-client", label: "Client", href: "/signup?role=CLIENT", icon: ShoppingCart },
   ];
 
   if (!mounted) return null;
@@ -170,25 +166,26 @@ export function DrawerMenu({ isOpen, onClose }: DrawerMenuProps) {
                   transition={{ delay: 0.1 }}
                   className="p-6 border-b border-gray-200 dark:border-zinc-700"
                 >
-                  {user.isLoggedIn ? (
+                  {userData.isLoggedIn ? (
                     <div className="flex items-center gap-4">
                       <div className="relative">
                         <img
-                          src={user.avatar}
-                          alt={user.name}
+                          src={userData.avatar}
+                          alt={userData.name}
                           className="w-14 h-14 rounded-full object-cover border-2 border-green-500"
                         />
                         <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white dark:border-zinc-900" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <h3 className="font-semibold text-gray-900 dark:text-white truncate">
-                          {user.name}
+                          {userData.name}
                         </h3>
                         <p className="text-sm text-gray-500 dark:text-gray-400 truncate">
-                          {user.email}
+                          {userData.email}
                         </p>
                       </div>
                       <motion.button
+                      onClick={()=> router.push(`/profil?userId=${user?.id}`)}
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                         className="flex items-center gap-1 px-3 py-1.5 text-sm font-medium text-green-600 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/20 rounded-full transition-colors"
@@ -264,7 +261,7 @@ export function DrawerMenu({ isOpen, onClose }: DrawerMenuProps) {
                   className="py-4 border-t border-gray-200 dark:border-zinc-700"
                 >
                   <h4 className="px-6 mb-3 text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
-                    {user.isLoggedIn ? "Compte" : "Connexion"}
+                    {userData.isLoggedIn ? "Compte" : "Connexion"}
                   </h4>
                   <div className="space-y-1">
                     {authItems.map((item, itemIndex) => (
@@ -288,11 +285,36 @@ export function DrawerMenu({ isOpen, onClose }: DrawerMenuProps) {
                         </Link>
                       </motion.div>
                     ))}
+                    
+                    {/* Bouton déconnexion si connecté */}
+                    {userData.isLoggedIn && (
+                      <motion.div
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.35 + authItems.length * 0.02 }}
+                        whileHover={{ x: 4 }}
+                        whileTap={{ scale: 0.98 }}
+                        className="mt-2 border-t border-gray-200 dark:border-zinc-700 pt-2"
+                      >
+                        <button
+                          onClick={async () => {
+                            await signOut();
+                            onClose();
+                          }}
+                          className="group flex items-center gap-4 px-6 py-3 w-full text-left hover:bg-red-50 dark:hover:bg-red-900/20 transition-all duration-200 border-l-2 border-transparent hover:border-red-500"
+                        >
+                          <LogIn className="size-5 text-red-600 dark:text-red-400 transition-colors rotate-180" />
+                          <span className="font-medium text-red-700 dark:text-red-300 group-hover:text-red-700 dark:group-hover:text-red-300 transition-colors">
+                            Se déconnecter
+                          </span>
+                        </button>
+                      </motion.div>
+                    )}
                   </div>
                 </motion.div>
 
                 {/* Section Inscription - seulement si non connecté */}
-                {!user.isLoggedIn && (
+                {!userData.isLoggedIn && (
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}

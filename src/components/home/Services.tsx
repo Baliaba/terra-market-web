@@ -31,10 +31,10 @@ const services = [
 
 export function Services() {
   const ref = useRef<HTMLDivElement | null>(null);
-  const inView = useInView(ref, { once: true, margin: "-20% 0px" });
+  const inView = useInView(ref, { once: true, margin: "-10% 0px" });
 
   return (
-    <section id="services" className="py-20" aria-labelledby="services-title">
+    <section id="services" className="py-20 " aria-labelledby="services-title">
       <div className="mx-auto max-w-7xl px-6">
         <h2 id="services-title" className=" text-center text-4xl md:text-6xl font-bold text-black dark:text-white tracking-tight mb-6">
           Services
@@ -51,7 +51,7 @@ export function Services() {
               transition={{ delay: idx * 0.1 + 0.1, duration: 0.5 }}
             >
               <Card
-                className="p-6 bg-[radial-gradient(80%_120%_at_0%_0%,rgba(0,0,0,0.7),transparent_60%)] dark:bg-[radial-gradient(80%_120%_at_0%_0%,rgba(12,12,12,0.7),transparent_60%)] backdrop-blur-sm hover:shadow-xl hover:-translate-y-1 transition-all"
+                className=" border-none p-6 bg-[radial-gradient(80%_120%_at_0%_0%,rgba(0,0,0,0.7),transparent_60%)] dark:bg-[radial-gradient(80%_120%_at_0%_0%,rgba(12,12,12,0.7),transparent_60%)] backdrop-blur-sm hover:shadow-xl hover:-translate-y-1 transition-all"
                 role="group"
                 aria-label={title}
               >

@@ -7,16 +7,58 @@ export const profileTypeSchema = z.object({
 });
 
 // Schema pour les informations personnelles (étape 2)
-export const personalInfoSchema = z.object({
-  firstName: z.string().min(2, 'Le prénom doit contenir au moins 2 caractères'),
-  lastName: z.string().min(2, 'Le nom doit contenir au moins 2 caractères'),
-  email: z.string().email('Format d\'email invalide'),
-  phone: z.string().min(8, 'Numéro de téléphone invalide'),
-  displayName: z.string().min(2, 'Le nom d\'affichage doit contenir au moins 2 caractères'),
-});
+export const personalInfoSchema = z
+  .object({
+    firstName: z
+      .string()
+      .min(2, "Le prénom doit contenir au moins 2 caractères"),
+    lastName: z.string().min(2, "Le nom doit contenir au moins 2 caractères"),
+    email: z.string().email({ message: "Format d'email invalide" }),
+    password: z
+      .string()
+      .min(6, "Le mot de passe doit contenir au moins 6 caractères")
+      .regex(/[A-Z]/, "Le mot de passe doit contenir au moins une majuscule")
+      .regex(/[a-z]/, "Le mot de passe doit contenir au moins une minuscule")
+      .regex(/\d/, "Le mot de passe doit contenir au moins un chiffre"),
+    confirmPassword: z.string(),
+    phone: z.string().min(8, "Numéro de téléphone invalide"),
+    displayName: z
+      .string()
+      .min(2, "Le nom d'affichage doit contenir au moins 2 caractères"),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Les mots de passe ne correspondent pas",
+    path: ["confirmPassword"],
+  });
 
 // Schema pour les informations de base communes (combinaison des deux)
-export const baseInfoSchema = profileTypeSchema.merge(personalInfoSchema);
+export const baseInfoSchema = z
+  .object({
+    // From profileTypeSchema
+    userType: z.enum(["FARMER", "TRANSPORTER", "CLIENT"] as const),
+    accountType: z.enum(["INDIVIDUAL", "COMPANY", "COOPERATIVE"] as const),
+    // From personalInfoSchema
+    firstName: z
+      .string()
+      .min(2, "Le prénom doit contenir au moins 2 caractères"),
+    lastName: z.string().min(2, "Le nom doit contenir au moins 2 caractères"),
+    email: z.string().email({ message: "Format d'email invalide" }),
+    password: z
+      .string()
+      .min(6, "Le mot de passe doit contenir au moins 6 caractères")
+      .regex(/[A-Z]/, "Le mot de passe doit contenir au moins une majuscule")
+      .regex(/[a-z]/, "Le mot de passe doit contenir au moins une minuscule")
+      .regex(/\d/, "Le mot de passe doit contenir au moins un chiffre"),
+    confirmPassword: z.string(),
+    phone: z.string().min(8, "Numéro de téléphone invalide"),
+    displayName: z
+      .string()
+      .min(2, "Le nom d'affichage doit contenir au moins 2 caractères"),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Les mots de passe ne correspondent pas",
+    path: ["confirmPassword"],
+  });
 
 // Schema pour l'adresse
 export const addressSchema = z.object({
@@ -40,8 +82,8 @@ export const organizationSchema = z.object({
 // Schema pour les détails spécifiques aux agriculteurs
 export const farmerDetailsSchema = z.object({
   bio: z.string().max(500, 'Description trop longue (max 500 caractères)').optional(),
-  farmName: z.string().min(2, 'Nom de la ferme requis'),
-  farmSizeHectares: z.number().min(0.1, 'Taille de ferme invalide').optional(),
+  farmName: z.string().min(2, 'Nom de l\'exploitation requis'),
+  farmSizeHectares: z.number().min(0.1, 'Taille de l\'exploitation invalide').optional(),
   mainProducts: z.array(z.string()).min(1, 'Sélectionnez au moins un produit'),
   certifications: z.array(z.string()).optional(),
   preferredLanguages: z.array(z.enum(['fr', 'en'])).default(['fr']),
