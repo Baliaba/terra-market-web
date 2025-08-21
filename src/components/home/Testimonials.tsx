@@ -37,7 +37,7 @@ export function Testimonials() {
         <h2 id="testi-title" className="text-3xl md:text-4xl font-semibold text-black dark:text-white mb-10">
           Témoignages
         </h2>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto overflow-y-hidden">
           <div className="flex gap-6 min-w-full">
             {items.map((t, i) => (
               <motion.figure

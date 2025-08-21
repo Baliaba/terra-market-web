@@ -51,11 +51,11 @@ export function Footer() {
               </div>
               <div className="flex items-center gap-3 text-gray-400">
                 <Phone className="w-4 h-4 flex-shrink-0" />
-                <span>+33 1 23 45 67 89</span>
+                <span>+33 6 05 50 41 56</span>
               </div>
               <div className="flex items-start gap-3 text-gray-400">
                 <MapPin className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                <span>123 Avenue Verte<br />75001 Paris, France</span>
+                <span>12 Avenue De la Liberté<br />Douala, Cameroun</span>
               </div>
             </div>
           </div>
