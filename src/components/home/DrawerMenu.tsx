@@ -83,7 +83,7 @@ export function DrawerMenu({ isOpen, onClose }: DrawerMenuProps) {
         { id: "services", label: "Services", href: "#services", icon: ShoppingBag },
         { id: "vision", label: "Notre Vision", href: "#vision", icon: Eye },
         { id: "fonctionnement", label: "Comment ça marche", href: "#fonctionnement", icon: HelpCircle },
-        { id: "marketplace", label: "Marketplace", href: "/marketplace", icon: ExternalLink, external: true },
+        { id: "marketplace", label: "Marketplace", href: "/marketplace", icon: ExternalLink, external: false },
       ],
     },
    
